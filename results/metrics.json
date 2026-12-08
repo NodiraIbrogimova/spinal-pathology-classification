@@ -1,0 +1,193 @@
+{
+  "dataset": "Kaggle uciml/biomechanical-features-of-orthopedic-patients (UCI Vertebral Column, CC BY 4.0)",
+  "data_file": "/home/claude/Healthcare_ML_Projects/Project_1_Orthopaedic_Spine/data/biomechanical-features-of-orthopedic-patients/column_3C_weka.csv",
+  "seed": 42,
+  "features": [
+    "pelvic_tilt",
+    "lumbar_lordosis_angle",
+    "sacral_slope",
+    "pelvic_radius",
+    "degree_spondylolisthesis"
+  ],
+  "class_order": [
+    "NO",
+    "DH",
+    "SL"
+  ],
+  "class_names": {
+    "NO": "Normal",
+    "DH": "Disk hernia",
+    "SL": "Spondylolisthesis"
+  },
+  "chosen_model": "SVM (RBF)",
+  "chosen_params": "{\"clf__C\": 10, \"clf__gamma\": 0.01}",
+  "best_model_by_mean_cv": "SVM (RBF)",
+  "selection_rule": "one-standard-error rule on CV macro-F1",
+  "split": {
+    "n_train": 232,
+    "n_test": 78,
+    "train_counts": {
+      "NO": 75,
+      "DH": 45,
+      "SL": 112
+    },
+    "test_counts": {
+      "NO": 25,
+      "DH": 15,
+      "SL": 38
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.7949,
+    "balanced_accuracy": 0.7381,
+    "f1_macro": 0.7432,
+    "mcc": 0.6716,
+    "auc_ovr_macro": 0.9473,
+    "pr_auc_macro": 0.8689,
+    "abnormal_vs_normal_sensitivity": 0.8113,
+    "abnormal_vs_normal_specificity": 0.76,
+    "abnormal_vs_normal_auc": 0.9102
+  },
+  "test_metrics_95ci_bootstrap": {
+    "accuracy": [
+      0.7051,
+      0.8846
+    ],
+    "balanced_accuracy": [
+      0.6276,
+      0.8383
+    ],
+    "f1_macro": [
+      0.6276,
+      0.8393
+    ],
+    "mcc": [
+      0.5332,
+      0.7984
+    ],
+    "auc_ovr_macro": [
+      0.9092,
+      0.9788
+    ],
+    "pr_auc_macro": [
+      0.7809,
+      0.9464
+    ],
+    "abnormal_vs_normal_sensitivity": [
+      0.7017,
+      0.9057
+    ],
+    "abnormal_vs_normal_specificity": [
+      0.5714,
+      0.9259
+    ],
+    "abnormal_vs_normal_auc": [
+      0.8419,
+      0.9638
+    ]
+  },
+  "test_per_class": {
+    "NO": {
+      "sensitivity": 0.76,
+      "specificity": 0.8113,
+      "ppv": 0.6552,
+      "support": 25
+    },
+    "DH": {
+      "sensitivity": 0.5333,
+      "specificity": 0.9365,
+      "ppv": 0.6667,
+      "support": 15
+    },
+    "SL": {
+      "sensitivity": 0.9211,
+      "specificity": 0.95,
+      "ppv": 0.9459,
+      "support": 38
+    }
+  },
+  "test_confusion_matrix_rows_true_cols_pred": [
+    [
+      19,
+      4,
+      2
+    ],
+    [
+      7,
+      8,
+      0
+    ],
+    [
+      3,
+      0,
+      35
+    ]
+  ],
+  "classification_report": "                   precision    recall  f1-score   support\n\n           Normal      0.655     0.760     0.704        25\n      Disk hernia      0.667     0.533     0.593        15\nSpondylolisthesis      0.946     0.921     0.933        38\n\n         accuracy                          0.795        78\n        macro avg      0.756     0.738     0.743        78\n     weighted avg      0.799     0.795     0.794        78\n",
+  "nested_cv_summary": [
+    {
+      "features": "5 features (PI dropped)",
+      "model": "Dummy (majority)",
+      "f1_macro_mean": 0.2174,
+      "f1_macro_sd": 0.0,
+      "balanced_acc_mean": 0.3333,
+      "auc_macro_mean": 0.5
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "Dummy (stratified)",
+      "f1_macro_mean": 0.3494,
+      "f1_macro_sd": 0.0,
+      "balanced_acc_mean": 0.35,
+      "auc_macro_mean": 0.5128
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "Logistic regression",
+      "f1_macro_mean": 0.819,
+      "f1_macro_sd": 0.0391,
+      "balanced_acc_mean": 0.8263,
+      "auc_macro_mean": 0.961
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "Random forest",
+      "f1_macro_mean": 0.7942,
+      "f1_macro_sd": 0.0464,
+      "balanced_acc_mean": 0.8022,
+      "auc_macro_mean": 0.9485
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "SVM (RBF)",
+      "f1_macro_mean": 0.8067,
+      "f1_macro_sd": 0.0259,
+      "balanced_acc_mean": 0.8089,
+      "auc_macro_mean": 0.9594
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "XGBoost",
+      "f1_macro_mean": 0.7762,
+      "f1_macro_sd": 0.0531,
+      "balanced_acc_mean": 0.7807,
+      "auc_macro_mean": 0.9414
+    },
+    {
+      "features": "5 features (PI dropped)",
+      "model": "k-NN",
+      "f1_macro_mean": 0.7546,
+      "f1_macro_sd": 0.0439,
+      "balanced_acc_mean": 0.7567,
+      "auc_macro_mean": 0.9326
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "xgboost": "3.4.1"
+  },
+  "runtime_seconds": 321.1
+}

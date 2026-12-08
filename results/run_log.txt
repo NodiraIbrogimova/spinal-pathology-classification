@@ -1,0 +1,63 @@
+[1] Loading /home/claude/testdata/kaggle_input/biomechanical-features-of-orthopedic-patients/column_3C_weka.csv
+    shape=(310, 7)
+[2] Data audit
+    class_counts: {'NO': 100, 'DH': 60, 'SL': 150}
+    missing_values: 0
+    duplicate_rows: 0
+    duplicate_feature_vectors: 0
+    file_is_sorted_by_class: True
+    PI_minus_PT_plus_SS_max_abs: 1.0000007932831068e-08
+    extreme_values_robust_z_gt5: {'sacral_slope': {115: 121.43}, 'degree_spondylolisthesis': {75: 145.38, 95: 148.75, 115: 418.54, 192: 124.98}}
+    negative_values: {'pelvic_tilt': 8, 'degree_spondylolisthesis': 58}
+[3] EDA plots
+[4] Hold-out split: {'n_train': 232, 'n_test': 78, 'train_counts': {'NO': 75, 'DH': 45, 'SL': 112}, 'test_counts': {'NO': 25, 'DH': 15, 'SL': 38}}
+[5] Model selection: GridSearchCV with 5-fold x 5 repeats on the training set
+  Dummy (majority)     CV macro-F1 0.217 ± 0.002  {}
+  Dummy (stratified)   CV macro-F1 0.359 ± 0.073  {}
+  Logistic regression  CV macro-F1 0.833 ± 0.048  {'clf__C': 1}
+  k-NN                 CV macro-F1 0.785 ± 0.064  {'clf__n_neighbors': 15, 'clf__weights': 'distance'}
+  SVM (RBF)            CV macro-F1 0.845 ± 0.045  {'clf__C': 10, 'clf__gamma': 0.01}
+  Random forest        CV macro-F1 0.807 ± 0.059  {'clf__max_depth': None, 'clf__min_samples_leaf': 1}
+  XGBoost              CV macro-F1 0.797 ± 0.045  {'clf__max_depth': 4, 'clf__min_child_weight': 5}
+    best mean CV macro-F1: SVM (RBF); chosen by 1-SE rule: SVM (RBF)
+[6] Nested CV on the full data set (unbiased estimate, all models)
+[7] Hold-out test evaluation of the chosen model (SVM (RBF))
+                   precision    recall  f1-score   support
+
+           Normal      0.655     0.760     0.704        25
+      Disk hernia      0.667     0.533     0.593        15
+Spondylolisthesis      0.946     0.921     0.933        38
+
+         accuracy                          0.795        78
+        macro avg      0.756     0.738     0.743        78
+     weighted avg      0.799     0.795     0.794        78
+
+[8] Explainability: permutation importance + SHAP
+[9] Ablations (nested CV)
+                                features               model  n_outer_folds  f1_macro_mean  f1_macro_sd  balanced_acc_mean  auc_mean
+4 features (no degree_spondylolisthesis)    Dummy (majority)             15          0.217        0.000              0.333     0.500
+4 features (no degree_spondylolisthesis) Logistic regression             15          0.706        0.046              0.723     0.886
+4 features (no degree_spondylolisthesis)       Random forest             15          0.709        0.058              0.723     0.871
+4 features (no degree_spondylolisthesis)           SVM (RBF)             15          0.735        0.054              0.736     0.901
+                 5 features (PI dropped)    Dummy (majority)             15          0.217        0.000              0.333     0.500
+                 5 features (PI dropped) Logistic regression             15          0.819        0.039              0.826     0.961
+                 5 features (PI dropped)       Random forest             15          0.794        0.046              0.802     0.948
+                 5 features (PI dropped)           SVM (RBF)             15          0.807        0.026              0.809     0.959
+     5 features, extreme outlier removed           SVM (RBF)             15          0.812        0.034              0.813     0.962
+                    6 features (PI kept)           SVM (RBF)             15          0.808        0.036              0.810     0.959
+           Binary: Normal vs Disk hernia    Dummy (majority)             15          0.385        0.000              0.500     0.500
+           Binary: Normal vs Disk hernia Logistic regression             15          0.786        0.063              0.796     0.889
+           Binary: Normal vs Disk hernia       Random forest             15          0.725        0.054              0.736     0.825
+           Binary: Normal vs Disk hernia           SVM (RBF)             15          0.764        0.061              0.762     0.875
+[10] Saved model and metrics to /home/claude/Healthcare_ML_Projects/Project_1_Orthopaedic_Spine/results  (404.1 s)
+{
+  "accuracy": 0.7949,
+  "balanced_accuracy": 0.7381,
+  "f1_macro": 0.7432,
+  "mcc": 0.6716,
+  "auc_ovr_macro": 0.9473,
+  "pr_auc_macro": 0.8689,
+  "abnormal_vs_normal_sensitivity": 0.8113,
+  "abnormal_vs_normal_specificity": 0.76,
+  "abnormal_vs_normal_auc": 0.9102
+}

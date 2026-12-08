@@ -1,0 +1,125 @@
+{
+  "n_rows": 310,
+  "n_cols": 7,
+  "class_counts": {
+    "NO": 100,
+    "DH": 60,
+    "SL": 150
+  },
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_feature_vectors": 0,
+  "class_label_runs_in_file_order": 3,
+  "file_is_sorted_by_class": true,
+  "PI_minus_PT_plus_SS_max_abs": 1.0000007932831068e-08,
+  "PI_identity_holds_within_0.02deg": true,
+  "extreme_values_robust_z_gt5": {
+    "sacral_slope": {
+      "115": 121.43
+    },
+    "degree_spondylolisthesis": {
+      "75": 145.38,
+      "95": 148.75,
+      "115": 418.54,
+      "192": 124.98
+    }
+  },
+  "negative_values": {
+    "pelvic_tilt": 8,
+    "degree_spondylolisthesis": 58
+  },
+  "describe": {
+    "pelvic_incidence": {
+      "count": 310.0,
+      "mean": 60.497,
+      "std": 17.237,
+      "min": 26.148,
+      "25%": 46.43,
+      "50%": 58.691,
+      "75%": 72.878,
+      "max": 129.834
+    },
+    "pelvic_tilt": {
+      "count": 310.0,
+      "mean": 17.543,
+      "std": 10.008,
+      "min": -6.555,
+      "25%": 10.667,
+      "50%": 16.358,
+      "75%": 22.12,
+      "max": 49.432
+    },
+    "lumbar_lordosis_angle": {
+      "count": 310.0,
+      "mean": 51.931,
+      "std": 18.554,
+      "min": 14.0,
+      "25%": 37.0,
+      "50%": 49.562,
+      "75%": 63.0,
+      "max": 125.742
+    },
+    "sacral_slope": {
+      "count": 310.0,
+      "mean": 42.954,
+      "std": 13.423,
+      "min": 13.367,
+      "25%": 33.347,
+      "50%": 42.405,
+      "75%": 52.696,
+      "max": 121.43
+    },
+    "pelvic_radius": {
+      "count": 310.0,
+      "mean": 117.921,
+      "std": 13.317,
+      "min": 70.083,
+      "25%": 110.709,
+      "50%": 118.268,
+      "75%": 125.468,
+      "max": 163.071
+    },
+    "degree_spondylolisthesis": {
+      "count": 310.0,
+      "mean": 26.297,
+      "std": 37.559,
+      "min": -11.058,
+      "25%": 1.604,
+      "50%": 11.768,
+      "75%": 41.287,
+      "max": 418.543
+    }
+  },
+  "class_medians": {
+    "pelvic_incidence": {
+      "NO": 50.12,
+      "DH": 46.42,
+      "SL": 72.15
+    },
+    "pelvic_tilt": {
+      "NO": 13.48,
+      "DH": 16.95,
+      "SL": 19.31
+    },
+    "lumbar_lordosis_angle": {
+      "NO": 42.64,
+      "DH": 35.16,
+      "SL": 62.56
+    },
+    "sacral_slope": {
+      "NO": 37.06,
+      "DH": 30.0,
+      "SL": 50.75
+    },
+    "pelvic_radius": {
+      "NO": 123.87,
+      "DH": 116.7,
+      "SL": 114.84
+    },
+    "degree_spondylolisthesis": {
+      "NO": 1.15,
+      "DH": 2.54,
+      "SL": 42.37
+    }
+  }
+}
